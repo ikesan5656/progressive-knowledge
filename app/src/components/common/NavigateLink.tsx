@@ -1,6 +1,6 @@
 import { Box, styled } from "@mui/material";
 import type { ReactNode } from "react";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 
 interface NavLinkProps {
   children: ReactNode | string;
