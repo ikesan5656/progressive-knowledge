@@ -24,6 +24,7 @@ const AppLayout = () => {
   return (
     <AppContainer>
       <AppHeader />
+
       <Outlet />
       <AppFooter />
     </AppContainer>

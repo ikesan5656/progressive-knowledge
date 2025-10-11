@@ -6,6 +6,7 @@ import SignInPage from "./pages/SignInPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AppLayout from "./AppLayout";
 import NotFoundPage from "./pages/NotFoundPage";
+import { Box, CircularProgress, Container } from "@mui/material";
 
 const PROTECTED_ROUTES = [
   {
@@ -21,9 +22,20 @@ const PROTECTED_ROUTES = [
 const AppRoutes = () => {
   const { isAuthenticated, isLoading } = useAuth0();
 
-  console.log(isAuthenticated);
-
-  if (isLoading) return <div>Loading...</div>;
+  // Auth0のローディング
+  if (isLoading)
+    return (
+      <Container>
+        <Box
+          display="flex"
+          justifyContent="center"
+          alignItems="center"
+          minHeight="80vh"
+        >
+          <CircularProgress />
+        </Box>
+      </Container>
+    );
 
   return (
     <Routes>
