@@ -28,6 +28,17 @@ const MarkDownEditor = (props: MarkDownEditorProps) => {
       multiline={multiline}
       fullWidth={fullWidth}
       minRows={minRows}
+      sx={{
+        height: "100%",
+        maxHeight: "100%",
+        overflow: "auto",
+        resize: "none",
+        "& .MuiInputBase-input": {
+          height: "100%",
+          maxHeight: "100%",
+          overflow: "auto",
+        },
+      }}
     />
   );
 };

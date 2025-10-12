@@ -11,7 +11,9 @@ import remarkGfm from "remark-gfm";
 // 横方向分割コンテナ
 export const EditContainer = styled(Box)({
   maxWidth: "50%",
+
   width: "50%",
+  height: "100%",
   minHeight: "300px",
   padding: 0, // 必要なら調整
   margin: 0, // 必要なら調整
@@ -21,6 +23,7 @@ export const EditContainer = styled(Box)({
   alignItems: "start", // 垂直中央揃え
   justifyContent: "start", // 水平中央揃え
   flexDirection: "column",
+  overflowY: "auto" /* 子だけ縦スクロール */,
 });
 
 const HomePage = () => {
@@ -35,14 +38,14 @@ const HomePage = () => {
             onChange={(e) => setMarkdown(e.target.value)}
             multiline
             fullWidth
-            minRows={100}
+            minRows={19}
           />
         </EditContainer>
         <Divider
           orientation="vertical"
           variant="middle"
           flexItem
-          sx={{ borderRightWidth: 1 }}
+          sx={{ borderRightWidth: 10 }}
         />
         <EditContainer>
           <ReactMarkdown
